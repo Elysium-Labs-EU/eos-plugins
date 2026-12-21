@@ -1,6 +1,6 @@
 module github.com/Elysium-Labs-EU/eos-plugins/eos-sink-otlp
 
-go 1.26.6
+go 1.26.12
 
 require (
 	go.opentelemetry.io/otel v1.48.0
