@@ -11,6 +11,8 @@ git clone https://github.com/Elysium-Labs-EU/eos-plugins
 cd eos-plugins
 ```
 
+Git hooks need lefthook, pinned by `min_version` in `lefthook.yml`. Install that version with `go install github.com/evilmartians/lefthook/v2@v2.3.3`, then run `lefthook install`.
+
 There is no repo-wide build. Each `eos-sink-<name>/` directory is its own Go module with its own `go.mod` and `Makefile`; `cd` into the plugin you're changing before running anything. `make help` inside a plugin directory lists its targets (`build`, `install`, `build-linux`, `install-orb`, `release`).
 
 ## Making Changes

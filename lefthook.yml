@@ -10,6 +10,8 @@
 # directory. Calling golangci-lint straight from here would bypass that export
 # and fall back to the shared per-user cache, where identical sources in two
 # checkouts collide and one tree can be served the other's stored findings.
+min_version: 2.3.3
+
 pre-commit:
   commands:
     fmt-logbench:
