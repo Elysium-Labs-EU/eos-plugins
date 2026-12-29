@@ -135,7 +135,7 @@ jobs:
         with:
           go-version-file: ${{ matrix.plugin }}/go.mod
       - name: Install go-crap
-        run: go install github.com/padiazg/go-crap@latest
+        run: go install github.com/padiazg/go-crap@19a17d94c550b6f4787065ea48981780f6810e52 # v0.5.1
       - name: Run go-crap gate
         working-directory: ${{ matrix.plugin }}
         run: make crap

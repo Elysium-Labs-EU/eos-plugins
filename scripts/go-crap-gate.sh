@@ -7,7 +7,7 @@
 # untouched functions -- even in a file you edited elsewhere -- does not block.
 #
 # Run from within the Go module directory being gated (each eos-plugins sink
-# is its own module) so `go-crap scan .` and the git diff pathspecs stay
+# is its own module) so `go-crap scan ./...` and the git diff pathspecs stay
 # scoped to that module.
 #
 #   GO_CRAP_BASE       base ref (default: origin/main); CI sets it to PR target
@@ -20,7 +20,7 @@ THRESHOLD="${GO_CRAP_THRESHOLD:-30}"
 BASE="${GO_CRAP_BASE:-origin/main}"
 
 command -v go-crap >/dev/null 2>&1 || {
-  echo "go-crap not found. Run: go install github.com/padiazg/go-crap@latest" >&2
+  echo "go-crap not found. Run: go install github.com/padiazg/go-crap@v0.5.1" >&2
   exit 1
 }
 
@@ -43,7 +43,8 @@ fi
 
 TMP_JSON="$(mktemp -t gocrap.XXXXXX)"
 trap 'rm -f "$TMP_JSON"' EXIT
-go-crap scan . --exclude '.*_test\.go' --format json -o "$TMP_JSON"
+# "./..." and not ".": since go-crap v0.5.1 "." means the root package only.
+go-crap scan ./... --exclude '.*_test\.go' --format json -o "$TMP_JSON"
 
 python3 - "$DIFF_BASE" "$THRESHOLD" "$TMP_JSON" <<'PY'
 import json, re, subprocess, sys
