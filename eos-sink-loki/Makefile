@@ -53,13 +53,13 @@ lint: ## Run golangci-lint over this plugin (pinned by ../.golangci-version)
 fmt: ## Apply golangci-lint's formatters over this plugin (pinned by ../.golangci-version)
 	$(GOLANGCI) fmt
 
-crap: ## Run go-crap change-risk analysis (hard gate on changed functions only, requires: go install github.com/padiazg/go-crap@latest)
-	@command -v go-crap >/dev/null 2>&1 || { echo "go-crap not found. Run: go install github.com/padiazg/go-crap@latest"; exit 1; }
+crap: ## Run go-crap change-risk analysis (hard gate on changed functions only, requires: go install github.com/padiazg/go-crap@v0.5.1)
+	@command -v go-crap >/dev/null 2>&1 || { echo "go-crap not found. Run: go install github.com/padiazg/go-crap@v0.5.1"; exit 1; }
 	bash ../scripts/go-crap-gate.sh
 
 crap-report: ## Full whole-module go-crap debt report (informational, no gate)
-	@command -v go-crap >/dev/null 2>&1 || { echo "go-crap not found. Run: go install github.com/padiazg/go-crap@latest"; exit 1; }
-	go-crap scan . --exclude '.*_test\.go'
+	@command -v go-crap >/dev/null 2>&1 || { echo "go-crap not found. Run: go install github.com/padiazg/go-crap@v0.5.1"; exit 1; }
+	go-crap scan ./... --exclude '.*_test\.go'
 
 # Releasing several plugins at once must go through ../scripts/release.sh:
 # GitHub Actions creates no tag events when more than three tags land in
